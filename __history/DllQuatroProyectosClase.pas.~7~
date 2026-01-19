@@ -1,0 +1,151 @@
+unit DllQuatroProyectosClase;
+
+interface
+
+uses
+  DmDatos, DatosIni,XMLDoc, XMLDom,System.SysUtils;
+
+    procedure INICIAR(Empresa: PAnsiChar); stdcall;
+    procedure FINALIZAR; stdcall;
+    procedure TRASGENERARFACTURAE(IdFac: Double; XMLDocument: variant; var XMLText: AnsiString;
+     var TextModified: boolean); stdcall;
+
+Var
+  Bd: TdmdDatos;
+
+implementation
+
+procedure INICIAR(Empresa: PAnsiChar); stdcall;
+begin
+  Bd := TdmdDatos.Create(nil);
+  Bd.Conecta(Empresa);
+end;
+
+procedure FINALIZAR; stdcall;
+begin
+  bd.Free;
+end;
+
+procedure TRASGENERARFACTURAE(IdFac: Double; XMLDocument: variant; var XMLText: AnsiString;
+     var TextModified: boolean); stdcall;
+var
+  XmlDoc: TXMLDocument;
+  Interfaz:IInterface;
+  DOMDocum: IDOMDocument;
+  ANode, BNode, CNode, DNode, ENode, FNode, XNode : IDomNode;
+  CodCLi : string;
+  li, lj:integer;
+  VALOR:STRING;
+  lINFOR_REFERRECEP:string;
+  InvoiceIssueNode, RefNode, NewNode, TextNode: IDOMNode;
+  Nodes: IDOMNodeList;
+  HasReceiverTransactionReference, HasFileReference: Boolean;
+  InsertPos: Integer;
+  i: Integer;
+begin
+  XmlDoc:=TXMLDocument.Create(nil);
+  Interfaz:=XMLDocument;
+  Supports(Interfaz,IDOMDocument,DOMDocum);
+  XmlDoc.DOMDocument:=DOMDocum;
+
+  //Si la factura tiene periodo de facturación.
+    if ((bd.query.FieldByName('CabParam1').AsString <> '') and (bd.query.FieldByName('CabParam2').AsString <> '')) then
+    begin
+
+            //Aqui insertamos el preiodo de facturación
+
+            with  XMLDoc do
+            begin
+
+               ANode := DOMDocument.getElementsByTagName('InvoiceIssueData')[0]; //Buscamos el nodo padre
+
+               BNode := DOMDocument.createElement('InvoicingPeriod'); //Creamos el nuevo nodo
+               ANode.insertBefore(BNode,ANode.childNodes.item[1]); //Le indicamos antes de que nodo hijo insertarlo
+
+               CNode := DOMDocument.createElement('StartDate'); //Creamos el primer hijo
+               BNode.appendChild(CNode);                     //Insertamos el primer hijo
+               DNode := DOMDocument.createTextNode(formatdateTime('YYYY-MM-DD',bd.query.FieldByName('CabParam1').AsDateTime)); //Creamos el nodo para el valor
+               CNode.appendChild(DNode); //Lo insertamos
+
+               ENode := DOMDocument.createElement('EndDate');
+               BNode.appendChild(ENode);
+               FNode := DOMDocument.createTextNode(formatdateTime('YYYY-MM-DD',bd.query.FieldByName('CabParam2').AsDateTime));
+
+               ENode.appendChild(FNode);
+
+
+
+            end;
+    end;
+
+    //Si la factura tiene informado el codigo de contrato del receptor
+    if lINFOR_REFERRECEP <> '' then
+    begin
+       XMLDoc.Active := True;
+
+      // Obtener el nodo InvoiceIssueData
+        Nodes := XMLDoc.DOMDocument.getElementsByTagName('InvoiceIssueData');
+        if Nodes.length = 0 then
+          Exit;
+
+        InvoiceIssueNode := Nodes.item[0];
+
+        HasReceiverTransactionReference := False;
+        HasFileReference := False;
+
+        // Verificar si ya existen los nodos
+        for i := 0 to InvoiceIssueNode.childNodes.length - 1 do
+        begin
+          RefNode := InvoiceIssueNode.childNodes[i];
+          if RefNode.nodeName = 'ReceiverTransactionReference' then
+            HasReceiverTransactionReference := True
+          else if RefNode.nodeName = 'FileReference' then
+            HasFileReference := True;
+        end;
+
+        // Insertar ReceiverTransactionReference si no existe
+        if not HasReceiverTransactionReference then
+        begin
+          NewNode := XMLDoc.DOMDocument.createElement('ReceiverTransactionReference');
+          InvoiceIssueNode.appendChild(NewNode);
+        end;
+
+        // Insertar FileReference si no existe
+        if not HasFileReference then
+        begin
+          NewNode := XMLDoc.DOMDocument.createElement('FileReference');
+          InvoiceIssueNode.appendChild(NewNode);
+        end;
+
+        // Crear el nodo ReceiverContractReference con contenido
+        NewNode := XMLDoc.DOMDocument.createElement('ReceiverContractReference');
+        TextNode := XMLDoc.DOMDocument.createTextNode(lINFOR_REFERRECEP);
+        NewNode.appendChild(TextNode);
+
+        // Insertar el nuevo nodo ReceiverContractReference después de FileReference
+        // Buscamos FileReference y lo insertamos a continuación
+        for i := 0 to InvoiceIssueNode.childNodes.length - 1 do
+        begin
+          RefNode := InvoiceIssueNode.childNodes[i];
+          if RefNode.nodeName = 'FileReference' then
+          begin
+            if i + 1 < InvoiceIssueNode.childNodes.length then
+              InvoiceIssueNode.insertBefore(NewNode, InvoiceIssueNode.childNodes[i + 1])
+            else
+              InvoiceIssueNode.appendChild(NewNode);
+            Exit;
+          end;
+        end;
+
+        // Si por algún motivo no se encuentra FileReference, añadir al final como último recurso
+        InvoiceIssueNode.appendChild(NewNode);
+    end;
+
+    //.......
+    XMLDocument := XmlDoc.DOMDocument;
+    XmlDoc.Free;
+
+
+end;
+
+end.

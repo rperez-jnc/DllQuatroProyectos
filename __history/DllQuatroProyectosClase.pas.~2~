@@ -1,0 +1,26 @@
+unit DllQuatroProyectosClase;
+
+interface
+
+    procedure INICIAR(Empresa: PAnsiChar); stdcall;
+    procedure FINALIZAR; stdcall;
+    procedure TRASGENERARFACTURAE(IdFac: Double; XMLDocument: variant; var XMLText: AnsiString;
+     var TextModified: boolean); stdcall;
+
+implementation
+
+    procedure INICIAR(Empresa: PAnsiChar); stdcall;
+    begin
+
+    end;
+    procedure FINALIZAR; stdcall;
+    begin
+
+    end;
+    procedure TRASGENERARFACTURAE(IdFac: Double; XMLDocument: variant; var XMLText: AnsiString;
+     var TextModified: boolean); stdcall;
+    begin
+
+    end;
+
+end.

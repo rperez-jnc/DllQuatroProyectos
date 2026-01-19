@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2024/06/05 11:14:54.000.461,=C:\Users\usuario\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2024/12/18 12:38:53.000.550,=C:\Users\usuario\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/01/19 08:19:18.466,E:\Repositorios\QuatroProyectos\DllQuatroProyectos\DllQuatroProyectos.dproj=C:\Users\usuario\Documents\Embarcadero\Studio\Projects\Project1.dproj</Transaction>
+    <Transaction>2026/01/19 08:20:25.161,=E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Unit1.pas</Transaction>
+    <Transaction>2026/01/19 08:20:41.167,E:\Repositorios\QuatroProyectos\DllQuatroProyectos\DllQuatroProyectosClase.pas=E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Unit1.pas</Transaction>
+    <Transaction>2026/01/19 08:23:10.379,=E:\Repositorios\comun\dlls\DLL_dmEstandar.pas</Transaction>
+    <Transaction>2026/01/19 08:23:10.391,=E:\Repositorios\comun\dlls\dll_fichINI.pas</Transaction>
+    <Transaction>2026/01/19 08:23:43.266,=E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Unit1.pas</Transaction>
+    <Transaction>2026/01/19 08:24:33.912,E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Datos\DmDatos.dfm=E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Unit1.dfm</Transaction>
+    <Transaction>2026/01/19 08:24:33.912,E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Datos\DmDatos.pas=E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Unit1.pas</Transaction>
+    <Transaction>2026/01/19 08:24:53.882,=E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Unit1.pas</Transaction>
+    <Transaction>2026/01/19 08:25:04.916,E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Datos\DatosIni.pas=E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Unit1.pas</Transaction>
+    <Transaction>2026/01/19 09:52:59.076,E:\Repositorios\QuatroProyectos\DllQuatroProyectos\Datos\DatosIni.pas=</Transaction>
+  </Transactions>
+</BorlandProject>
