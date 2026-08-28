@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  <DATAPACKET Version="2.0">
+<METADATA>
+<FIELDS>
+<FIELD attrname="Modificado" fieldtype="dateTime"/>
+<FIELD attrname="Version" fieldtype="string.uni" WIDTH="10"/>
+<FIELD attrname="Revision" fieldtype="string.uni" WIDTH="10"/>
+<FIELD attrname="Parche" fieldtype="string.uni" WIDTH="10"/>
+<FIELD attrname="Orden" fieldtype="i4"/>
+<FIELD attrname="Identificador" fieldtype="i4"/>
+<FIELD attrname="Descripcion" fieldtype="string.uni" WIDTH="300"/>
+<FIELD attrname="Sentencia" fieldtype="bin.hex" SUBTYPE="WideText"/>
+</FIELDS>
+<PARAMS DEFAULT_ORDER="2 3 4 5"/>
+</METADATA>
+<ROWDATA>
+<ROW Modificado="20260820T18:44:59000" Version="1" Revision="0" Parche="" Orden="11" Identificador="96" Descripcion="Valores por defecto" Sentencia="update cabefacc set qua_valipago=&apos;F&apos; where qua_valipago is null&#013;&#010;update linefact set qua_validada=&apos;F&apos; where qua_validada is null&#013;&#010;update proveed set qua_validar=&apos;F&apos; where qua_validar is null&#013;&#010;&#013;&#010;&#013;&#010;"/>
+</ROWDATA>
+</DATAPACKET>
